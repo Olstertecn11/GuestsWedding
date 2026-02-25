@@ -1,7 +1,7 @@
 export interface Guest {
   id: number;
   name: string;
-  gender: 'Dama' | 'Caballero'; // Nuevo campo
+  gender: 'Dama' | 'Caballero' | ''; // Nuevo campo
   familyId?: string;           // Nuevo campo para agrupar
 }
 
