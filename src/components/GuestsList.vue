@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, computed } from 'vue'
-import JsonbaseService, type { GuestsDB, Guest } from '../services/jsonbase.service.ts'
+import JsonbaseService from '../services/jsonbase.service.ts'
+import type { GuestsDB, Guest } from '../services/jsonbase.service.ts'
 
 const props = defineProps<{ tipo: 'boyfriend' | 'girlfriend' }>()
 const emit = defineEmits(['volver'])
