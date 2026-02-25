@@ -8,7 +8,7 @@ const emit = defineEmits(['volver'])
 
 const datos = ref<GuestsDB>({ girlfriend: [], boyfriend: [] })
 const nuevoNombre = ref('')
-const nuevoGenero = ref<'Dama' | 'Caballero'>('')
+const nuevoGenero = ref<'Dama' | 'Caballero' | ''>('')
 
 // Lógica de Familia
 const isFamilyMode = ref(false)
@@ -81,7 +81,17 @@ const getFamilyStyle = (familyId?: string) => {
     
     <div class="row">
       <h1>Invitados de {{ tipo === 'boyfriend' ? 'Oliver' : 'Analucía' }}</h1>
+      <div class="circle-box-info">
+        <div class="circle-info">
+          <h2>{{ counterMines }}</h2>
+          <p>Miembros</p>
+        </div>
+        <div class="circle-info">
+          <h2>{{ counterTotal }}</h2>
+          <p>Total</p>
+        </div>
       </div>
+    </div>
     
     <div class="form" :class="{ 'family-active': isFamilyMode }">
       <div class="input-group">
@@ -154,6 +164,7 @@ const getFamilyStyle = (familyId?: string) => {
   justify-content: space-between;
   align-items: center;
   padding-top: 2em;
+  gap: 2em;
 }
 
 .circle-box-info{
