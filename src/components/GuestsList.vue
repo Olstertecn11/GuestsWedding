@@ -48,19 +48,37 @@ const toggleFamilyMode = () => {
 }
 
 const agregar = async () => {
-  if (!nuevoNombre.value) return
-  
-  const nuevo: Guest = { 
-    id: JsonbaseService.generarId(), 
-    name: nuevoNombre.value,
-    gender: nuevoGenero.value,
-    familyId: currentFamilyId.value || undefined 
+  if (!nuevoNombre.value.trim()) return;
+
+  // 1. Normalizar el nombre para la búsqueda (quitar espacios y pasar a minúsculas)
+  const nombreBusqueda = nuevoNombre.value.trim().toLowerCase();
+
+  // 2. Verificar si ya existe en cualquiera de las dos listas
+  const existeEnGirlfriend = datos.value.girlfriend.some(g => g.name.toLowerCase() === nombreBusqueda);
+  const existeEnBoyfriend = datos.value.boyfriend.some(b => b.name.toLowerCase() === nombreBusqueda);
+
+  if (existeEnGirlfriend || existeEnBoyfriend) {
+    alert(`⚠️ El invitado "${nuevoNombre.value}" ya está en la lista.`);
+    return; // Detenemos la ejecución aquí
   }
 
-  datos.value[props.tipo].push(nuevo)
-  await JsonbaseService.guardarInvitados(datos.value)
-  nuevoNombre.value = ''
-}
+  // 3. Si no existe, procedemos con el guardado normal
+  const nuevo: Guest = { 
+    id: JsonbaseService.generarId(), 
+    name: nuevoNombre.value.trim(), // Guardamos el nombre limpio
+    gender: nuevoGenero.value,
+    familyId: currentFamilyId.value || undefined 
+  };
+
+  datos.value[props.tipo].push(nuevo);
+  const exito = await JsonbaseService.guardarInvitados(datos.value);
+  
+  if (exito) {
+    nuevoNombre.value = '';
+  } else {
+    alert("Hubo un error al guardar en la base de datos.");
+  }
+};
 
 const eliminar = async (id: number) => {
   datos.value[props.tipo] = datos.value[props.tipo].filter(i => i.id !== id)
