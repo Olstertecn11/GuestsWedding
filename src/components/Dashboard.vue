@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, computed } from 'vue'
 import JsonbaseService from '../services/jsonbase.service'
-import type { GuestsDB, Guest } from '../services/jsonbase.service'
+import type { GuestsDB} from '../services/jsonbase.service'
 
 const datos = ref<GuestsDB>({ girlfriend: [], boyfriend: [] })
 const filtroBusqueda = ref('')
