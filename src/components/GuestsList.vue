@@ -48,24 +48,29 @@ const toggleFamilyMode = () => {
 }
 
 const agregar = async () => {
-  if (!nuevoNombre.value.trim()) return;
+  // .trim() elimina espacios accidentales al inicio y al final
+  const nombreLimpio = nuevoNombre.value.trim();
+  
+  if (!nombreLimpio) return;
 
-  // 1. Normalizar el nombre para la búsqueda (quitar espacios y pasar a minúsculas)
-  const nombreBusqueda = nuevoNombre.value.trim().toLowerCase();
+  // Pasamos a minúsculas para que "Juan Perez" sea igual a "juan perez"
+  const nombreAAgregar = nombreLimpio.toLowerCase();
 
-  // 2. Verificar si ya existe en cualquiera de las dos listas
-  const existeEnGirlfriend = datos.value.girlfriend.some(g => g.name.toLowerCase() === nombreBusqueda);
-  const existeEnBoyfriend = datos.value.boyfriend.some(b => b.name.toLowerCase() === nombreBusqueda);
+  // Buscamos coincidencia exacta de Nombre + Apellido
+  const yaExiste = [
+    ...datos.value.girlfriend, 
+    ...datos.value.boyfriend
+  ].some(invitado => invitado.name.toLowerCase() === nombreAAgregar);
 
-  if (existeEnGirlfriend || existeEnBoyfriend) {
-    alert(`⚠️ El invitado "${nuevoNombre.value}" ya está en la lista.`);
-    return; // Detenemos la ejecución aquí
+  if (yaExiste) {
+    alert(`El invitado "${nombreLimpio}" ya se encuentra registrado en la lista.`);
+    return;
   }
 
-  // 3. Si no existe, procedemos con el guardado normal
+  // Si pasó la validación, creamos el objeto
   const nuevo: Guest = { 
     id: JsonbaseService.generarId(), 
-    name: nuevoNombre.value.trim(), // Guardamos el nombre limpio
+    name: nombreLimpio, // Guardamos con las mayúsculas originales del usuario
     gender: nuevoGenero.value,
     familyId: currentFamilyId.value || undefined 
   };
@@ -75,8 +80,8 @@ const agregar = async () => {
   
   if (exito) {
     nuevoNombre.value = '';
-  } else {
-    alert("Hubo un error al guardar en la base de datos.");
+    // Si quieres que el género se limpie después de agregar:
+    // nuevoGenero.value = ''; 
   }
 };
 
